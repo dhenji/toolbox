@@ -15,20 +15,22 @@ toolbox/
 │       ├── scripts/
 │       └── shared/
 │
+├── install.sh
 ├── LICENSE
 └── README.md
 ```
 
 ### Directory Overview
 
-| Directory/File         | Description                                                               |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `bin/`                 | Executable entry points for individual automation tools.                  |
-| `lib/toolbox/`         | Main Python package containing the toolbox modules.                       |
-| `lib/toolbox/scripts/` | Implementations of individual automation tools.                           |
-| `lib/toolbox/shared/`  | Reusable modules and utilities shared across multiple automation scripts. |
-| `LICENSE`              | Contains the project's MIT License.                                       |
-| `README.md`            | Provides project documentation, structure, and usage information.         |
+| Directory/File         | Description                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `bin/`                 | Executable entry points for individual automation tools.                      |
+| `lib/toolbox/`         | Main Python package containing the toolbox modules.                           |
+| `lib/toolbox/scripts/` | Implementations of individual automation tools.                               |
+| `lib/toolbox/shared/`  | Reusable modules and utilities shared across multiple automation scripts.     |
+| `install.sh`           | Installation script that copies Toolbox files into the user's home directory. |
+| `LICENSE`              | Contains the project's MIT License.                                           |
+| `README.md`            | Provides project documentation, structure, and usage information.             |
 
 ## Available Tools
 
@@ -39,7 +41,7 @@ A file organization automation tool designed to sort and organize files based on
 **Executable:**
 
 ```bash
-bin/filesort
+filesort
 ```
 
 More tools and descriptions will be added as the toolbox expands.
@@ -56,27 +58,94 @@ This separation promotes code reusability, easier maintenance, and consistent de
 
 ## Installation
 
-A user-level installation mechanism is planned for Toolbox.
+Toolbox includes an installation script that automates the installation process into a user-level directory.
 
-The planned installation directory is:
+### Requirements
+
+- Linux or another Unix-like environment.
+- Bash shell.
+- Standard utilities: `mkdir`, `cp`, `find`, `chmod`, and `rm`.
+- Python 3 for running the Toolbox utilities.
+
+### Running the Installer
+
+Clone or download the repository, then navigate to its root directory.
+
+Run the installation script:
+
+```bash
+bash install.sh
+```
+
+Alternatively, if the script has executable permissions:
+
+```bash
+./install.sh
+```
+
+### Installation Directory
+
+The installer copies the necessary files into:
 
 ```text
 ~/.toolbox/
 ├── bin/
+│   └── filesort
+│
 └── lib/
     └── toolbox/
+        ├── __init__.py
         ├── scripts/
         └── shared/
 ```
 
-The planned installation process will:
+The installation process performs the following operations:
 
-1. Create the `~/.toolbox/` directory structure.
-2. Copy the necessary executable files from the project's `bin/` directory.
-3. Copy the Python package and its modules from `lib/`.
-4. Add `~/.toolbox/bin` to the user's `PATH` through the appropriate shell configuration.
+1. Determines the location of the installation script.
+2. Validates that the required `bin/` and `lib/` source directories exist.
+3. Checks that `~/.toolbox/` does not already exist.
+4. Creates the `~/.toolbox/` installation directory.
+5. Copies the project's `bin/` and `lib/` directories into the installation directory.
+6. Adds executable permissions to files inside `~/.toolbox/bin/`.
+7. Displays instructions for configuring the user's `PATH`.
 
-Once implemented, the tools will be accessible directly from the terminal without needing to navigate to the project directory.
+If an error occurs after the installation directory has been created, the installer attempts to remove the partially created installation directory.
+
+**Note:** The installer does not overwrite an existing `~/.toolbox/` directory. Remove or back up an existing installation before running the installer again.
+
+### Configure PATH
+
+After installation, add the following line to your `~/.bashrc`:
+
+```bash
+export PATH="$HOME/.toolbox/bin:$PATH"
+```
+
+Reload your shell configuration:
+
+```bash
+source ~/.bashrc
+```
+
+You can now execute Toolbox utilities directly from your terminal:
+
+```bash
+filesort
+```
+
+## Uninstallation
+
+To remove Toolbox from your system, delete its installation directory:
+
+```bash
+rm -rf "$HOME/.toolbox"
+```
+
+You may also remove the Toolbox PATH entry from your `~/.bashrc`:
+
+```bash
+export PATH="$HOME/.toolbox/bin:$PATH"
+```
 
 ## License
 
